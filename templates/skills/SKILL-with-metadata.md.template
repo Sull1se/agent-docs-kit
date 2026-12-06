@@ -1,0 +1,37 @@
+---
+name: <SKILL_NAME>
+description: <ONE_LINE_TRIGGER_DESCRIPTION>
+metadata:
+  title: <SKILL_TITLE>
+  purpose: <SKILL_PURPOSE>
+  status: 当前有效
+  owner: <OWNER>
+  scope: <SKILL_SCOPE>
+  updated: <YYYY-MM-DD>
+  verification: 未验证
+  verified: 尚未执行验证；列明下一步
+---
+
+# <SKILL_TITLE>
+
+生命周期：当前有效
+
+适用范围：<SKILL_SCOPE>
+
+验证状态：未验证
+
+证据来源：<SOURCE_OR_DECISION>
+
+最后更新：<YYYY-MM-DD>
+
+## 触发与排除
+
+<WHEN_TO_USE_AND_WHEN_NOT_TO_USE>
+
+## 执行流程
+
+<WORKFLOW>
+
+## 验证与停止条件
+
+<VALIDATION_STOP_AND_ESCALATION>

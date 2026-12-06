@@ -1,0 +1,38 @@
+# <PROJECT_NAME> 项目指南
+
+生命周期：当前有效
+
+适用范围：<PROJECT_SCOPE>
+
+验证状态：<CURRENT_VERIFICATION_STATUS>
+
+证据来源：<SOURCE_LINKS_OR_DECISIONS>
+
+最后更新：<YYYY-MM-DD>
+
+## 项目定位
+
+<PROJECT_PURPOSE_AND_BOUNDARIES>
+
+## 当前事实
+
+<STABLE_CURRENT_FACTS>
+
+## 主要模块与入口
+
+| 模块 | 职责 | 当前事实来源 |
+|---|---|---|
+| <MODULE> | <RESPONSIBILITY> | <SOURCE> |
+
+## 关键约束
+
+- <CONSTRAINT>
+- <CONSTRAINT>
+
+## 已知限制
+
+<KNOWN_LIMITATIONS_OR_NONE>
+
+## 进一步阅读
+
+<LINKS_TO_DOMAIN_DOCUMENTS>

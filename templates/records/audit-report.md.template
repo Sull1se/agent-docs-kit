@@ -1,0 +1,47 @@
+# 独立审计报告：<TITLE>
+
+审计日期：<YYYY-MM-DD>
+
+基线：<REPOSITORY_BRANCH_COMMIT_AND_WORKTREE_STATE>
+
+## 范围
+
+- 用户限定：<SCOPE>
+- 检查对象：<OBJECTS>
+- 未覆盖：<NOT_COVERED>
+
+## 检查层级
+
+| 对象 | 语义审查 | 结构检查 | 未覆盖／不适用 | 证据 |
+|---|---|---|---|---|
+| <OBJECT> | <YES／NO> | <YES／NO> | <REASON> | <LINK> |
+
+## 方法
+
+<FORWARD_TRACE_AND_REVERSE_ENUMERATION>
+
+## 治理机制发现
+
+| ID | 类型 | 位置 | 机制差异与依据 | 影响 | 处理 |
+|---|---|---|---|---|---|
+| <ID> | <DRIFT／GAP／DUPLICATION／OVERDESIGN／UNKNOWN> | <LOCATION> | <MECHANISM_DETAIL> | <IMPACT> | <MECHANISM_FIX／DEFER／NO_CHANGE> |
+
+## 治理机制审查
+
+<MECHANISMS_NOT_IN_MAPPING / CONFLICTS / COSTS / AUDIT_SELF_REVIEW>
+
+## 验证与机制修复
+
+<ACTUAL_MECHANISM_CHECKS_AND_RESULTS>
+
+## 非机制待办交接（不在本轮修复）
+
+| 事项／位置 | 证据与影响 | 目标项目待办入口／编号 | 实际登记状态 | 后续处理 |
+|---|---|---|---|---|
+| <PROJECT_ISSUE> | <EVIDENCE_AND_IMPACT> | <TARGET_QUEUE_OR_PROPOSED_LOCATION> | <REGISTERED／EXISTING_UPDATED／REPORT_ONLY> | <FUTURE_PROJECT_TASK> |
+
+按目标项目现有待办准入规则去重；只读或无登记授权时使用 REPORT_ONLY，不能写成已登记。个别实例问题不计作 Kit 治理机制修复。
+
+## 剩余事项与限制
+
+<OPEN_ITEMS_AND_SCOPE_LIMITATIONS>

@@ -1,0 +1,42 @@
+# 决策记录：<TITLE>
+
+生命周期：<草案／当前有效／已被替代>
+
+日期：<YYYY-MM-DD>
+
+适用范围：<SCOPE>
+
+## 背景与问题
+
+<WHAT_PROBLEM_AND_EVIDENCE>
+
+## 目标与约束
+
+- 目标：<GOALS>
+- 不改变的边界：<CONSTRAINTS>
+- 未知条件：<UNKNOWNS>
+
+## 候选方案
+
+| 方案 | 收益 | 代价与风险 |
+|---|---|---|
+| <OPTION_A> | <BENEFIT> | <COST_AND_RISK> |
+
+## 决定
+
+<SELECTED_OPTION>
+
+## 理由
+
+<WHY_THIS_OPTION>
+
+## 影响与后续
+
+- 受影响规则／文档／工具：<AFFECTED_ITEMS>
+- 迁移与兼容：<MIGRATION>
+- 验证方式：<VALIDATION>
+- 未解决事项：<OPEN_ITEMS>
+
+## 替代关系
+
+<REPLACES_OR_SUPPLEMENTS>

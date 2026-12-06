@@ -1,0 +1,35 @@
+# 验证报告：<TITLE>
+
+生命周期：当前有效
+
+验证状态：<PASS／FAIL／UNKNOWN／NOT_COMPLETED>
+
+验证日期：<YYYY-MM-DD>
+
+## 验证对象与范围
+
+- 项目／模块：<SCOPE>
+- 版本：<COMMIT_OR_ARTIFACT_ID>
+- 环境：<ENVIRONMENT>
+- 输入：<INPUTS>
+
+## 方法
+
+<COMMANDS_TEST_CASES_OR_PROCEDURE>
+
+## 结果
+
+| 项目 | 预期 | 实际 | 状态 | 证据 |
+|---|---|---|---|---|
+| <CHECK> | <EXPECTED> | <ACTUAL> | <STATUS> | <LINK> |
+
+## 结论与边界
+
+- 可以证明：<SUPPORTED_CONCLUSIONS>
+- 不能证明：<LIMITATIONS>
+- 未覆盖：<NOT_COVERED>
+- 重要失败及恢复：<FAILURES_AND_RECOVERY>
+
+## 替代关系
+
+<REPLACES / SUPPLEMENTS / CORRECTS / NONE>

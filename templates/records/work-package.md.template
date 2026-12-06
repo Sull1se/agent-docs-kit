@@ -1,0 +1,30 @@
+# 工作包记录：<TITLE>
+
+生命周期：当前有效
+
+工作包状态：<PLANNED／IN_PROGRESS／BLOCKED／COMPLETED／CANCELLED>
+
+## 当前摘要
+
+- 目标与完成定义：<GOAL_AND_EXIT_CRITERIA>
+- 当前阶段：<PHASE>
+- 基线与版本：<BASELINE>
+- 已完成：<DONE>
+- 未完成：<TODO>
+- 有效决定与授权：<DECISIONS_AND_AUTHORIZATION>
+- 未关闭失败／STOP：<FAILURES_AND_STOP>
+- 证据位置：<EVIDENCE>
+- 安全的下一步：<NEXT_STEP>
+
+## 阶段记录
+
+| 日期 | 阶段 | 结果 | 证据 | 状态变化 |
+|---|---|---|---|---|
+| <DATE> | <PHASE> | <RESULT> | <LINK> | <CHANGE> |
+
+## 最终收尾
+
+- 当前事实回写：<DOCUMENTS>
+- 质量事项分流：<QUALITY_ITEMS>
+- 验证与限制：<VERIFICATION>
+- 归档位置：<ARCHIVE>

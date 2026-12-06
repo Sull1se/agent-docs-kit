@@ -1,0 +1,27 @@
+---
+name: <SKILL_NAME>
+description: >-
+  <TRIGGER_DESCRIPTION>
+---
+
+# <SKILL_TITLE>
+
+## When to use
+
+<TRIGGER_AND_EXCLUSIONS>
+
+## Preconditions and boundaries
+
+<REQUIRED_CONTEXT_AUTHORIZATION_AND_PROHIBITIONS>
+
+## Workflow
+
+<STEPS_AND_DECISION_POINTS>
+
+## Verification and stop conditions
+
+<EXPECTED_RESULTS_FAILURE_HANDLING_AND_ESCALATION>
+
+## References
+
+<ONLY_THE_REFERENCES_REQUIRED_FOR_THIS_SKILL>
