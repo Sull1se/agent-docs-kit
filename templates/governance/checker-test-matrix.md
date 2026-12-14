@@ -1,8 +1,8 @@
 # 检查器与回归测试矩阵
 
-| 规则 ID | 检查目的 | 输入范围 | 正例 | 反例 | 边界／跳过 | 输出级别 | 对应规范 | 测试位置 | 执行入口／触发条件 |
+| 规则 | 检查目的 | 输入范围 | 正例 | 反例 | 边界／跳过 | 输出级别 | 对应规范 | 测试位置 | 执行入口／触发条件 |
 |---|---|---|---|---|---|---|---|---|---|
-| <RULE_ID> | <PURPOSE> | <INPUT> | <VALID_CASE> | <INVALID_CASE> | <EDGE_CASE> | <ERROR/WARNING/SKIP> | <STANDARD_LINK> | <TEST_LINK> | <RUN_TRIGGER> |
+| <RULE> | <PURPOSE> | <INPUT> | <VALID_CASE> | <INVALID_CASE> | <EDGE_CASE> | <SEVERITY> | <STANDARD_LINK> | <TEST_LINK> | <RUN_TRIGGER> |
 
 ## 检查器审查要点
 

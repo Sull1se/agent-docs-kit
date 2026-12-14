@@ -52,6 +52,32 @@ try {
     'docs/guide file.md': '# Guide\n'
   }, 0, '[check-kit] PASS')
 
+  runCase('encoded filename delimiters and percent signs are decoded once', {
+    'index.md': '[Guide](guide%232.md?view=full#100%25)\n',
+    'guide#2.md': '# 100%\n'
+  }, 0, '[check-kit] PASS')
+
+  runCase('an encoded filename delimiter cannot hide a missing file', {
+    'index.md': '[Missing](guide.md%23appendix)\n',
+    'guide.md': '# Appendix\n'
+  }, 1, 'missing local target')
+
+  runCase('fenced code does not shift diagnostics to another line', {
+    'index.md': '~~~md\n[Example](ignored.md)\n~~~\n[Actual](missing.md)\n'
+  }, 1, 'index.md:4: missing local target: missing.md')
+
+  runCase('no checked documents cannot pass', {
+    'only.md.template': '# Example\n'
+  }, 1, 'no Markdown files', ['--no-templates'])
+
+  runCase('a missing root argument cannot fall back to another project', {
+    'index.md': '# Example\n'
+  }, 1, '--root requires a path', ['--root'])
+
+  runCase('unknown flags are rejected', {
+    'index.md': '# Example\n'
+  }, 1, 'unknown option', ['--no-template'])
+
   runCase('missing local target is rejected', {
     'docs/index.md': '# Index\n\n[Missing](missing.md)\n'
   }, 1, 'missing local target: missing.md')
@@ -70,15 +96,42 @@ try {
   }, 1, 'unresolved template placeholder <PROJECT_NAME>')
 
   runCase('template placeholders and intended template destinations are accepted', {
-    'templates/project/AGENTS.md.template': '# <PROJECT_NAME> rules\n',
-    'templates/docs/index.md.template': '# <PROJECT_NAME>\n\n[Guide](project-guide.md)\n[Rules](../AGENTS.md)\n',
+    'templates/docs/index.md.template': '# <PROJECT_NAME>\n\n[Guide](project-guide.md)\n',
     'templates/docs/project-guide.md.template': '# <PROJECT_NAME> Guide\n'
   }, 0, '[check-kit] PASS')
+
+  runCase('the project root, docs and installed skills link to each other', {
+    'templates/project/AGENTS.md.template': '# Entry\n\n[Docs](docs/index.md)\n',
+    'templates/docs/index.md.template': '# Project\n\n[Rules](../AGENTS.md)\n',
+    'templates/docs/documentation.md.template': '# Rules\n\n## Audit\n',
+    'templates/skills/audit-project-docs/SKILL.md.template': '# Audit\n\n[Rules](../../../docs/documentation.md#audit)\n'
+  }, 0, '[check-kit] PASS')
+
+  runCase('an archived project index resolves in its installed directory', {
+    'templates/docs/index.md.template': '# Index\n\n[History](archive/index.md)\n',
+    'templates/docs/archive-index.md.template': '# History\n\n[Back](../index.md)\n'
+  }, 0, '[check-kit] PASS')
+
+  runCase('a kit file cannot mask a missing project template', {
+    'AGENTS.md': '# Kit only\n',
+    'templates/docs/index.md.template': '# Index\n\n[Rules](../AGENTS.md)\n'
+  }, 1, 'missing local target: ../AGENTS.md')
+
+  runCase('an anchor in the kit cannot mask an invalid template anchor', {
+    'docs/index.md': '# Kit\n\n## Audit\n',
+    'templates/docs/index.md.template': '# Project\n',
+    'templates/project/AGENTS.md.template': '# Entry\n\n[Audit](docs/index.md#audit)\n'
+  }, 1, 'missing heading templates')
+
+  runCase('an installed skill cannot escape the future project', {
+    'templates/skills/check/SKILL.md.template': '# Check\n\n[Outside](../../../../outside.md)\n'
+  }, 1, 'link escapes kit root')
 
   runCase('malformed URL encoding is reported without crashing', {
     'docs/index.md': '# Index\n\n[Bad](bad%ZZ.md)\n'
   }, 1, 'invalid URL encoding in link: bad%ZZ.md')
 } finally {
+  assert.equal(path.dirname(path.resolve(tempRoot)), path.resolve(os.tmpdir()))
   fs.rmSync(tempRoot, { recursive: true, force: true })
 }
 

@@ -1,41 +1,8 @@
 ---
 name: update-project-docs
-description: >-
-  Synchronize durable facts, decisions, state changes, and evidence into the
-  project's authoritative documentation. Use for authorized documentation
-  closeout; pure lookup without new information needs no record.
+description: 每次任务结束时判断文档影响，只同步长期有效的变化。专项巡检使用 audit-project-docs。
 ---
 
-# 项目文档影响与收尾
+# Update
 
-生命周期：当前有效
-
-适用范围：<PROJECT_SCOPE>
-
-验证状态：<STRUCTURE_AND_SCENARIO_VERIFICATION>
-
-## 触发与阅读
-
-在任务收尾前判断是否产生需要长期保留的新事实、决定、状态或证据。纯查询且无新增知识时无需建立记录；已有未完成同步仍须处理。
-
-先从项目总索引定位主文档，再按维护规则读取对应章节。只读任务仅在对话中报告影响，不修改文件。
-
-## 同步
-
-- 优先更新已有主文档。
-- 用户报告、源码静态检查、自动测试、真实运行和推断分别标注。
-- 编写计划不等于计划已执行；记录准确反映状态。
-- 重要验证绑定实际版本、环境、输入和范围。
-- 不覆盖历史证据；新记录注明替代或补充关系。
-
-## 记录与缺口
-
-优先复用已有计划、验证报告或主文档。只有重要事实、决定或跨会话事项无法由现有载体合理承载时才新建记录。
-
-质量事项按项目准入规则去重并登记在唯一质量清单；不为普通 TODO 或一次性调试失败分配正式编号。
-
-## 验证与完成
-
-执行适用的格式、链接、结构和测试检查。检查器 PASS 不证明事实正确或业务验收通过。报告实际修改、证据、验证范围、未完成项及未覆盖范围。
-
-日常同步不自动启动全项目独立 Audit。
+按[项目维护规则](../../../docs/documentation.md#update)收尾。从[索引](../../../docs/index.md)找到受影响的主文档，原位更新并核对引用和适用检查。没有长期变化就结束。只读时仅报告必要差异，不为收尾新建清单。

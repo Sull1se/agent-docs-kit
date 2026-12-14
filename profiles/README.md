@@ -8,4 +8,4 @@ Profiles 是将 Core 原则、Standard 和可选 Extension 组合起来的参考
 | [多项目工作空间](multi-project-workspace.md) | 多仓库、多子项目、多个 Agent 或多条工作流 | manifest、根与子项目自治、Git 边界、跨仓库索引与审计 |
 | [高风险软件项目](high-risk-software.md) | Android、桌面、后端、数据迁移、签名发布或生产系统 | 版本绑定证据、数据保护、发布链、风险分级 |
 
-Profile 可以叠加，例如多项目工作空间中包含高风险子项目。项目只采纳真正适用的机制，并在采纳矩阵中说明差异。
+Profile 可以叠加，例如多项目工作空间中包含高风险子项目。各类型都保留 [Update](../docs/standards/knowledge-lifecycle.md#update) 和独立 [Audit](../docs/standards/audit-and-evolution.md)。日常流程可内嵌在既有入口，执行约束按项目原规则。

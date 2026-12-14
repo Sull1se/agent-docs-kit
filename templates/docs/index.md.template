@@ -1,37 +1,8 @@
-# <PROJECT_NAME> 文档总索引
+# <PROJECT_NAME> 文档入口
 
-生命周期：当前有效
-
-适用范围：<PROJECT_SCOPE>
-
-验证状态：<CURRENT_VERIFICATION_SUMMARY>
-
-证据来源：<SOURCE_OR_DECISION_LINKS>
-
-最后更新：<YYYY-MM-DD>
-
-## 项目概况
-
-<ONE_SHORT_PARAGRAPH_DESCRIBING_PURPOSE_AND_CURRENT_STATE>
-
-## 按任务阅读
-
-| 任务 | 首选文档 | 读取时机 |
-|---|---|---|
-| 开始新任务 | [项目 Agent 入口](../AGENTS.md) | 每次接手时 |
-| 了解项目事实 | [项目指南](project-guide.md) | 新模块任务或接管时 |
-| 文档日常维护 | [轻量文档维护规则](documentation-lite.md#收尾) | 任务收尾时 |
-<OPTIONAL_QUALITY_TASK_ROW>
-<OPTIONAL_ARCHIVE_TASK_ROW>
-
-## 当前主文档
-
-| 文档 | 唯一职责 | 典型读取场景 |
-|---|---|---|
-| [项目指南](project-guide.md) | 当前定位、事实、模块入口和限制 | 新模块任务或接管时 |
-| [轻量文档维护规则](documentation-lite.md) | 文档更新、证据和收尾要求 | 每次任务收尾时 |
-<OPTIONAL_GOVERNANCE_PRINCIPLES_DOC_ROW>
-<OPTIONAL_FULL_DOCUMENTATION_ROW>
-<OPTIONAL_QUALITY_DOC_ROW>
-
-<OPTIONAL_HISTORY_SECTION>
+| 任务 | 读取位置 |
+|---|---|
+| 确认执行边界 | [常驻规则](../AGENTS.md) |
+| 了解当前用法与限制 | [项目指南](project-guide.md) |
+| 日常任务收尾 | [Update](documentation.md#update) |
+| 独立核查与纠偏 | [Audit](documentation.md#audit) |

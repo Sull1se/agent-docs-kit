@@ -2,7 +2,7 @@
 
 | 生成目标 | 唯一事实源 | 提取字段／算法 | 生成标记 | 是否允许手工编辑 | Check 行为 | Sync 行为 | 回归测试 |
 |---|---|---|---|---|---|---|---|
-| <TARGET_FILE#SECTION> | <SOURCE_FILES> | <FIELDS_OR_LOGIC> | <START_END_MARKERS> | <YES_NO_AND_BOUNDARY> | <READ_ONLY_COMPARISON> | <IDEMPOTENT_UPDATE> | <TEST_LINK> |
+| <TARGET_FILE_AND_SECTION> | <SOURCE_FILES> | <FIELDS_OR_LOGIC> | <START_END_MARKERS> | <YES_NO_AND_BOUNDARY> | <READ_ONLY_COMPARISON> | <IDEMPOTENT_UPDATE> | <TEST_LINK> |
 
 ## 输入快照
 

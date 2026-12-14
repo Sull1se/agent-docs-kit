@@ -1,6 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import process from 'node:process'
+import { pathToFileURL } from 'node:url'
 
 function walkMarkdown(root) {
   const found = []
@@ -31,18 +32,25 @@ function slugify(value) {
     .replace(/\s+/g, '-')
 }
 
+// Keep line offsets intact. A shorter or different fence is part of the example.
+function withoutFences(raw) {
+  let fence = ''
+  return raw.split(/\r?\n/).map(line => {
+    const marker = line.match(/^\s*(`{3,}|~{3,})(.*)$/)
+    if (!fence) {
+      if (!marker) return line
+      fence = marker[1]
+    } else if (marker && marker[1].startsWith(fence) && !marker[2].trim()) {
+      fence = ''
+    }
+    return ''
+  }).join('\n')
+}
+
 function headingsOf(content) {
   const headings = new Set()
   const counts = new Map()
-  let inFence = false
-  const backticks = String.fromCharCode(96).repeat(3)
-  for (const line of content.split(/\r?\n/)) {
-    const trimmed = line.trim()
-    if (trimmed.startsWith(backticks) || trimmed.startsWith('~~~')) {
-      inFence = !inFence
-      continue
-    }
-    if (inFence) continue
+  for (const line of withoutFences(content).split('\n')) {
     const match = line.match(/^#{1,6}\s+(.+?)\s*#*\s*$/)
     if (!match) continue
     const raw = match[1].trim()
@@ -57,29 +65,21 @@ function headingsOf(content) {
   return headings
 }
 
-function intendedBase(root, file) {
+// Resolve links in installable templates against the future project tree.
+// A similarly named file in the kit must never mask a missing template.
+function templateDestination(root, file) {
   const rel = path.relative(root, file).split(path.sep)
-  if (rel[0] === 'templates' && rel[1] === 'project') return root
-  if (rel[0] === 'templates' && rel[1] === 'docs') return path.join(root, 'docs')
-  if (rel[0] === 'templates' && rel[1] === 'skills' && rel.length >= 4) {
-    return path.join(root, '.agents', 'skills', rel[2])
+  if (rel[0] !== 'templates' || !file.endsWith('.md.template')) return null
+  const output = rel.at(-1).slice(0, -'.template'.length)
+  if (rel[1] === 'project') return path.join(root, output)
+  if (rel[1] === 'docs') {
+    if (output === 'archive-index.md') return path.join(root, 'docs', 'archive', 'index.md')
+    return path.join(root, 'docs', output)
   }
-  return path.dirname(file)
-}
-
-function resolveTemplateFallback(root, file, targetPath) {
-  const rel = path.relative(root, file).split(path.sep)
-  if (rel[0] !== 'templates' || rel[1] !== 'docs' || !targetPath) return null
-  const normalized = path.posix.normalize(targetPath.replaceAll('\\', '/'))
-  let candidate
-  if (normalized === '../AGENTS.md') {
-    candidate = path.join(root, 'templates', 'project', 'AGENTS.md.template')
-  } else if (normalized === 'archive/index.md') {
-    candidate = path.join(root, 'templates', 'docs', 'archive-index.md.template')
-  } else if (!normalized.startsWith('../') && normalized.endsWith('.md')) {
-    candidate = path.join(root, 'templates', 'docs', normalized + '.template')
+  if (rel[1] === 'skills' && rel.length === 4) {
+    return path.join(root, '.agents', 'skills', rel[2], output)
   }
-  return candidate && fs.existsSync(candidate) ? candidate : null
+  return null
 }
 
 export function validateRoot(root, { includeTemplates = true } = {}) {
@@ -90,6 +90,13 @@ export function validateRoot(root, { includeTemplates = true } = {}) {
   let placeholders = 0
   let intentionalPlaceholders = 0
   const files = walkMarkdown(root).filter(file => includeTemplates || !file.endsWith('.md.template'))
+
+  if (!files.length) errors.push('no Markdown files in the selected scope')
+  const project = new Map()
+  for (const file of files) {
+    const destination = templateDestination(root, file)
+    if (destination) project.set(destination, file)
+  }
 
   for (const file of files) {
     const relativeParts = path.relative(root, file).split(path.sep)
@@ -106,9 +113,9 @@ export function validateRoot(root, { includeTemplates = true } = {}) {
       }
     }
 
-    const fencePattern = new RegExp(String.fromCharCode(96).repeat(3) + '[\\s\\S]*?' + String.fromCharCode(96).repeat(3) + '|~~~[\\s\\S]*?~~~', 'g')
-    const content = raw.replace(fencePattern, '')
-    const base = intendedBase(root, file)
+    const content = withoutFences(raw)
+    const destination = templateDestination(root, file)
+    const base = path.dirname(destination ?? file)
     const linkPattern = /!?\[[^\]]*\]\((<[^>\n]+>|[^)\s]+)(?:\s+["'][^"']*["'])?\)/g
     for (const match of content.matchAll(linkPattern)) {
       let target = match[1].trim()
@@ -116,28 +123,23 @@ export function validateRoot(root, { includeTemplates = true } = {}) {
       if (!target) continue
       if (/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(target)) continue
       const line = content.slice(0, match.index).split(/\r?\n/).length
+      const hashAt = target.indexOf('#')
+      const targetPath = hashAt < 0 ? target : target.slice(0, hashAt)
+      let cleanPath, fragment
       try {
-        target = decodeURIComponent(target)
+        cleanPath = decodeURIComponent(targetPath.split('?')[0])
+        fragment = hashAt < 0 ? '' : decodeURIComponent(target.slice(hashAt + 1))
       } catch {
         errors.push(path.relative(root, file) + ':' + line + ': invalid URL encoding in link: ' + target)
         continue
       }
-      const hashAt = target.indexOf('#')
-      const targetPath = hashAt < 0 ? target : target.slice(0, hashAt)
-      const fragment = hashAt < 0 ? '' : target.slice(hashAt + 1)
-      const cleanPath = targetPath.split('?')[0]
-      let resolved = cleanPath ? path.resolve(base, cleanPath) : file
-
-      if (!fs.existsSync(resolved) && isTemplate) {
-        const fallback = resolveTemplateFallback(root, file, cleanPath)
-        if (fallback) resolved = fallback
-      }
-
-      if (!resolved.startsWith(root + path.sep) && resolved !== root) {
+      const requested = cleanPath ? path.resolve(base, cleanPath) : file
+      if (!requested.startsWith(root.endsWith(path.sep) ? root : root + path.sep) && requested !== root) {
         errors.push(path.relative(root, file) + ':' + line + ': link escapes kit root: ' + target)
         continue
       }
-      if (!fs.existsSync(resolved)) {
+      const resolved = destination && cleanPath ? project.get(requested) : requested
+      if (!resolved || !fs.existsSync(resolved)) {
         errors.push(path.relative(root, file) + ':' + line + ': missing local target: ' + target)
         continue
       }
@@ -146,15 +148,8 @@ export function validateRoot(root, { includeTemplates = true } = {}) {
       if (fragment && /\.(?:md|md\.template)$/i.test(resolved)) {
         anchorLinks++
         const headings = headingsOf(fs.readFileSync(resolved, 'utf8'))
-        let decoded
-        try {
-          decoded = decodeURIComponent(fragment)
-        } catch {
-          errors.push(path.relative(root, file) + ':' + line + ': invalid URL encoding in anchor: ' + fragment)
-          continue
-        }
-        if (!headings.has(decoded) && !headings.has(slugify(decoded))) {
-          errors.push(path.relative(root, file) + ':' + line + ': missing heading ' + path.relative(root, resolved) + '#' + decoded)
+        if (!headings.has(fragment) && !headings.has(slugify(fragment))) {
+          errors.push(path.relative(root, file) + ':' + line + ': missing heading ' + path.relative(root, resolved) + '#' + fragment)
         }
       }
     }
@@ -165,17 +160,22 @@ export function validateRoot(root, { includeTemplates = true } = {}) {
 function parseArgs(argv) {
   const options = { root: process.cwd(), includeTemplates: true }
   for (let i = 0; i < argv.length; i++) {
-    if (argv[i] === '--root' && argv[i + 1]) options.root = argv[++i]
-    else if (argv[i] === '--no-templates') options.includeTemplates = false
+    if (argv[i] === '--root') {
+      if (!argv[i + 1] || argv[i + 1].startsWith('--')) throw new Error('--root requires a path')
+      options.root = argv[++i]
+    } else if (argv[i] === '--no-templates') options.includeTemplates = false
     else if (argv[i] === '--help') options.help = true
+    else throw new Error('unknown option: ' + argv[i])
   }
   return options
 }
 
-const options = parseArgs(process.argv.slice(2))
-if (options.help) {
-  console.log('Usage: node tooling/check-kit.mjs [--root PATH] [--no-templates]')
-} else {
+function main() {
+  const options = parseArgs(process.argv.slice(2))
+  if (options.help) {
+    console.log('Usage: node tooling/check-kit.mjs [--root PATH] [--no-templates]')
+    return
+  }
   const result = validateRoot(options.root, { includeTemplates: options.includeTemplates })
   console.log('[check-kit] root=' + path.resolve(options.root))
   console.log('[check-kit] Markdown=' + result.files + ', localLinks=' + result.localLinks + ', anchors=' + result.anchorLinks + ', intentionalTemplatePlaceholders=' + result.intentionalPlaceholders + ', unresolvedPlaceholders=' + result.placeholders)
@@ -185,5 +185,14 @@ if (options.help) {
     process.exitCode = 1
   } else {
     console.log('[check-kit] PASS')
+  }
+}
+
+if (process.argv[1] && fs.existsSync(process.argv[1]) && pathToFileURL(fs.realpathSync(process.argv[1])).href === import.meta.url) {
+  try {
+    main()
+  } catch (error) {
+    console.error('[check-kit] FAIL: ' + error.message)
+    process.exitCode = 1
   }
 }

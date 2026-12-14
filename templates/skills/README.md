@@ -1,17 +1,9 @@
-# Skill 模板与多平台发现
+# Skill 模板与发现入口
 
-## 单一平台：最小 Skill
+流程需要在多个任务重复执行且平台支持时再设置 Skill。只有一个入口时可直接把维护约定放入项目规则。
 
-使用 [基础 Skill 模板](SKILL.md.template)。只保留该 Agent 环境要求的发现字段（例如 name、description），把执行步骤、授权边界、验证和 References 放在正文。
+- [基础 Skill](SKILL.md.template) 只保留平台所需的发现字段，正文按阶段提供执行条件、步骤和验证。
+- [Update](update-project-docs/SKILL.md.template) 和 [Audit](audit-project-docs/SKILL.md.template) 使用项目根目录下的 `docs/documentation.md`。按实际维护入口修改路径。
+- 多平台使用同一份正文，例如 `.agents/skills/<SKILL_NAME>/SKILL.md`。平台需要独立发现时才增加[发现入口](claude-discovery-entry.md.template)，保持名称、触发描述和实际路径一致。
 
-## 需要治理元信息的项目
-
-若项目检查器要求 Skill 带有更新时间、适用范围、生命周期和验证状态，使用 [带治理元信息的 Skill 模板](SKILL-with-metadata.md.template)。这些字段属于项目 schema，不是所有 Agent 平台的强制字段。
-
-## 多平台：canonical 正文 + 发现入口
-
-建议把 `.agents/skills/<name>/SKILL.md` 作为 canonical 正文来源；其它平台仅维护最小发现入口，使用 [平台发现入口模板](claude-discovery-entry.md.template) 或适配对应平台格式。
-
-发现入口应保持名称和触发描述与 canonical 正文一致，指向 canonical 正文，不复制执行步骤、References 或授权规则。只有目标平台确实需要独立发现路径时才创建。
-
-单一平台可以直接使用 canonical Skill；多平台环境可以采用 canonical 正文加平台发现入口的模式。两种方式均有效，不要求所有项目采用多平台结构。
+接入后以一次日常收尾和一次独立巡检确认能选对入口。规则只在主文档中维护，发现入口不复制流程。

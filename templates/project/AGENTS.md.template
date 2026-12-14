@@ -1,36 +1,11 @@
-# <PROJECT_NAME> Agent 规则
+# <PROJECT_NAME> 常驻规则
 
-新任务先读 [文档总索引](docs/index.md)，再按任务读取详细规则。本文件只保留所有执行者始终需要知道的边界。
+<PROJECT_PURPOSE>
 
-## 1. 项目范围与授权
+从[项目索引](docs/index.md)按任务读取。操作前核对适用的范围、前提、停止和恢复条件。
 
-- 项目定位：<PROJECT_PURPOSE>
-- 受管目录／仓库：<PROJECT_SCOPE>
-- 安全与数据边界：<SECURITY_AND_DATA_BOUNDARIES>
-- 未明确授权的外部、生产、破坏性或不可逆操作不得执行。
-- 用户明确的只读、范围、禁止项和验收边界优先遵守。
+- 受管范围为 <PROJECT_SCOPE>
+- <SECURITY_AND_DATA_BOUNDARIES>
+- <PROJECT_SPECIFIC_ALWAYS_ON_RULES>
 
-## 2. 执行原则
-
-- 先核实真实入口、版本、环境和关键假设；未知条件不得写成事实。
-- 按项目规则选择 Skill 和工具；不加载无关流程。
-- 重要修改按风险完成适当测试、构建、复核或用户验收。
-- 失败、停止、恢复和未验证状态如实记录；不得通过降低标准制造 PASS。
-- 不覆盖无关工作区改动或其它执行者的成果。
-
-## 3. 文档维护
-
-- 当前事实写入对应主文档；未关闭缺口写入唯一质量清单。
-- 重要决定、验证和事故按项目证据规则留存。
-- 纯查询且没有新事实时无需制造记录。
-- 日常文档同步与独立全量 Audit 分离。
-
-## 4. Git 与交付
-
-- 核对工作区、暂存区和目标分支后再提交。
-- 提交前检查敏感信息、忽略规则、差异及适用门禁。
-- 最终报告实际变更、验证范围、证据和未完成事项。
-
-## 5. 任务特有规则
-
-<PROJECT_SPECIFIC_ALWAYS_ON_RULES>
+每次任务结束做 [Update](docs/documentation.md#update)，没有长期变化无需写记录。独立巡检按 [Audit](docs/documentation.md#audit) 执行。只读任务不写入。

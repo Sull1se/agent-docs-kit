@@ -16,27 +16,11 @@ const replacements = new Map(Object.entries({
   '<PROJECT_SCOPE>': '仅限 Kit 内隔离 fixture，不访问真实项目。',
   '<SECURITY_AND_DATA_BOUNDARIES>': '不连接外部服务，不访问真实用户数据，不执行生产操作。',
   '<PROJECT_SPECIFIC_ALWAYS_ON_RULES>': '无额外项目专属常驻规则。',
-  '<CURRENT_VERIFICATION_SUMMARY>': '仅完成模板初始化和文档结构检查；业务行为未验证。',
-  '<SOURCE_OR_DECISION_LINKS>': '本次隔离模板演练。',
-  '<YYYY-MM-DD>': new Date().toISOString().slice(0, 10),
-  '<ONE_SHORT_PARAGRAPH_DESCRIBING_PURPOSE_AND_CURRENT_STATE>': '这是一次性模板演练项目，用于检查轻量 Profile 的最小入口、项目指南和收尾规则是否可以独立成立。',
-  '<OPTIONAL_QUALITY_TASK_ROW>': '',
-  '<OPTIONAL_ARCHIVE_TASK_ROW>': '',
-  '<OPTIONAL_GOVERNANCE_PRINCIPLES_DOC_ROW>': '',
-  '<OPTIONAL_FULL_DOCUMENTATION_ROW>': '',
-  '<OPTIONAL_QUALITY_DOC_ROW>': '',
-  '<OPTIONAL_HISTORY_SECTION>': '',
-  '<CURRENT_VERIFICATION_STATUS>': '仅完成文档模板结构检查；业务行为未验证。',
-  '<SOURCE_LINKS_OR_DECISIONS>': '本次隔离模板演练。',
-  '<PROJECT_PURPOSE_AND_BOUNDARIES>': '本项目仅用于验证文档治理模板，不包含实际业务功能。',
-  '<STABLE_CURRENT_FACTS>': '当前没有真实业务事实。',
-  '<MODULE>': '示例模块',
-  '<RESPONSIBILITY>': '展示主文档如何维护模块职责。',
-  '<SOURCE>': 'docs/project-guide.md',
-  '<CONSTRAINT>': '不连接外部服务，不处理真实数据。',
-  '<KNOWN_LIMITATIONS_OR_NONE>': '本次不验证业务行为。',
-  '<LINKS_TO_DOMAIN_DOCUMENTS>': '进一步阅读请从 docs/index.md 导航。',
-  '<DOCUMENTATION_VERIFICATION_STATUS>': '文档结构检查通过；业务行为未验证。'
+  '<PROJECT_PURPOSE_AND_BOUNDARIES>': '仅演练文档入口和项目规则。',
+  '<ENTRY_AND_PREREQUISITES>': '从项目索引按需阅读。',
+  '<STABLE_CURRENT_FACTS>': '示例不含业务功能。',
+  '<CONSTRAINTS_AND_RECOVERY>': '仅在隔离目录操作。',
+  '<PROJECT_SPECIFIC_SCOPE_AND_DIRECTORY_LAYOUT>': '仅维护 docs 和项目 Skill 入口。'
 }))
 
 function render(templatePath) {
@@ -51,22 +35,26 @@ function render(templatePath) {
   return rendered
 }
 
-const outputs = [
-  ['project/AGENTS.md.template', 'AGENTS.md'],
-  ['docs/index.md.template', 'docs/index.md'],
-  ['docs/project-guide.md.template', 'docs/project-guide.md'],
-  ['docs/documentation-lite.md.template', 'docs/documentation-lite.md']
-]
-
-try {
+function rehearse(profile, rules, withSkills) {
+  const project = path.join(fixture, profile)
+  const outputs = [
+    ['project/AGENTS.md.template', 'AGENTS.md'],
+    ['docs/index.md.template', 'docs/index.md'],
+    ['docs/project-guide.md.template', 'docs/project-guide.md'],
+    ['docs/' + rules + '.md.template', 'docs/documentation.md']
+  ]
+  if (withSkills) {
+    for (const name of ['update-project-docs', 'audit-project-docs']) {
+      outputs.push(['skills/' + name + '/SKILL.md.template', '.agents/skills/' + name + '/SKILL.md'])
+    }
+  }
   for (const [source, destination] of outputs) {
-    const target = path.join(fixture, destination)
+    const target = path.join(project, destination)
     fs.mkdirSync(path.dirname(target), { recursive: true })
     fs.writeFileSync(target, render(path.join(templateRoot, source)), 'utf8')
   }
-
   const checker = path.join(kitRoot, 'tooling', 'check-kit.mjs')
-  const result = spawnSync(process.execPath, [checker, '--root', fixture, '--no-templates'], {
+  const result = spawnSync(process.execPath, [checker, '--root', project, '--no-templates'], {
     cwd: kitRoot,
     encoding: 'utf8'
   })
@@ -74,13 +62,18 @@ try {
   if (result.stderr) process.stderr.write(result.stderr)
   if (result.error) throw result.error
   if (result.status !== 0) throw new Error('空白项目文档检查失败，退出码：' + result.status)
-
-  const expected = ['AGENTS.md', 'docs/index.md', 'docs/project-guide.md', 'docs/documentation-lite.md']
-  for (const relative of expected) {
-    if (!fs.existsSync(path.join(fixture, relative))) throw new Error('初始化缺少文件：' + relative)
+  for (const [, destination] of outputs) {
+    const content = fs.readFileSync(path.join(project, destination), 'utf8')
+    if (/^\s*(?:[-*]\s+)?(?:\*\*)?(?:验证状态|证据来源|最后更新|verification[ _-]status|evidence[ _-]source|last[ _-]updated)(?:\*\*)?\s*[：:]/im.test(content)) {
+      throw new Error('普通模板仍要求旧字段：' + destination)
+    }
   }
-  console.log('[rehearse] PASS: minimal lightweight profile initialized and validated.')
-  console.log('[rehearse] files=' + expected.length + '; no unresolved placeholders; all local links and the maintenance anchor resolve.')
+  console.log('[rehearse] PASS: ' + profile + ' (' + outputs.length + ' files)')
+}
+
+try {
+  rehearse('lightweight', 'documentation-lite', false)
+  rehearse('with-skills', 'documentation', true)
 } catch (error) {
   console.error('[rehearse] FAIL:', error.message)
   process.exitCode = 1

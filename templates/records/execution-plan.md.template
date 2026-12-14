@@ -1,56 +1,21 @@
-# 执行计划：<TITLE>
+# <TITLE> 执行计划
 
-生命周期：草案
+## 目标与验收
 
-任务状态：待执行
+<GOAL_AND_EXIT_CRITERIA>
 
-日期：<YYYY-MM-DD>
+## 范围和前提
 
-## 目标与完成定义
+<SCOPE_BASELINE_DEPENDENCIES_AND_AUTHORIZATION>
 
-<MEASURABLE_OUTCOME_AND_EXIT_CRITERIA>
+<STOP_AND_RECOVERY_CONDITIONS>
 
-## 范围
+## 剩余步骤
 
-- 包含：<IN_SCOPE>
-- 不包含：<OUT_OF_SCOPE>
-- 仓库／环境／版本：<BASELINE>
+<STEPS_AND_EXPECTED_RESULTS>
 
-## 已确认事实与假设
+## 当前续接点
 
-| 类型 | 内容 | 来源／验证 |
-|---|---|---|
-| 已确认事实 | <FACT> | <SOURCE> |
-| 假设 | <ASSUMPTION> | <HOW_TO_VERIFY> |
+<COMPLETED_WORK_REMAINING_RISKS_AND_BLOCKERS>
 
-## 依赖与前置条件
-
-<PREREQUISITES_AND_DEPENDENCIES>
-
-## 执行阶段
-
-| 阶段 | 动作 | 输出 | 验证与停止条件 |
-|---|---|---|---|
-| 1 | <ACTION> | <OUTPUT> | <CHECK_AND_STOP> |
-
-## 风险、授权与恢复
-
-- 已有授权：<AUTHORIZATION>
-- 禁止项：<PROHIBITED_ACTIONS>
-- 风险：<RISKS>
-- 停止条件：<STOP_CONDITIONS>
-- 恢复／回退：<RECOVERY>
-
-## 验收与证据
-
-<TEST_METHODS_EXPECTED_RESULTS_AND_EVIDENCE_LOCATIONS>
-
-## 文档回写
-
-- 当前主文档：<TARGET>
-- 质量清单：<TARGET_OR_NOT_APPLICABLE>
-- 证据／归档：<TARGET>
-
-## 状态
-
-<NOT_STARTED / IN_PROGRESS / BLOCKED / COMPLETED / CANCELLED>
+<NEXT_SAFE_ACTION_AND_PENDING_VERIFICATION>
