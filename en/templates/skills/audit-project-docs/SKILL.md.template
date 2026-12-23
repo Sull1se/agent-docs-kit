@@ -1,0 +1,8 @@
+---
+name: audit-project-docs
+description: Independently review project rules, documentation responsibilities, facts across documents and checks. Correct and verify issues within your authority. Use update-project-docs for routine wrap-up.
+---
+
+# Audit
+
+Use the [project maintenance rules](../../../docs/documentation.md#audit) and [index](../../../docs/index.md) to establish scope and permissions. Trace rules to text, tools and actual invocations, then work backward to find omissions. Confirm stale, conflicting or duplicate material. Repair individual cases and underlying mechanisms within your authority and retest. Never write during a read-only review. Explain semantic review, structural checks, coverage gaps and remaining risks.

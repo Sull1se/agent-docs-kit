@@ -1,0 +1,8 @@
+---
+name: update-project-docs
+description: Assess documentation impact at the end of every task and synchronize only lasting changes. Use audit-project-docs for independent reviews.
+---
+
+# Update
+
+Finish according to the [project maintenance rules](../../../docs/documentation.md#update). Use the [index](../../../docs/index.md) to locate affected canonical documents, update them in place and verify references and applicable checks. Stop if nothing changed for the long term. For read-only work, report only necessary differences. Do not create a checklist just to close the task.

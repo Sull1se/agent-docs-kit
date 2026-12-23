@@ -1,0 +1,11 @@
+# <PROJECT_NAME> always-on rules
+
+<PROJECT_PURPOSE>
+
+Start at the [project index](docs/index.md) and read by task. Before acting, check scope, prerequisites, stop conditions and recovery conditions.
+
+- Managed scope covers <PROJECT_SCOPE>
+- <SECURITY_AND_DATA_BOUNDARIES>
+- <PROJECT_SPECIFIC_ALWAYS_ON_RULES>
+
+Run an [Update](docs/documentation.md#update) after each task. No record is needed without lasting changes. Follow [Audit](docs/documentation.md#audit) for independent reviews. Never write during read-only tasks.

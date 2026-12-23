@@ -1,0 +1,8 @@
+# <PROJECT_NAME> documentation
+
+| Task | Where to read |
+|---|---|
+| Confirm execution boundaries | [Always-on rules](../AGENTS.md) |
+| Find current usage and limits | [Project guide](project-guide.md) |
+| Finish a routine task | [Update](documentation.md#update) |
+| Review independently and correct drift | [Audit](documentation.md#audit) |

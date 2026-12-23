@@ -65,10 +65,13 @@ function headingsOf(content) {
   return headings
 }
 
+const languages = new Set(['en', 'zh-CN'])
+
 // Resolve links in installable templates against the future project tree.
 // A similarly named file in the kit must never mask a missing template.
 function templateDestination(root, file) {
   const rel = path.relative(root, file).split(path.sep)
+  if (languages.has(rel[0])) root = path.join(root, rel.shift())
   if (rel[0] !== 'templates' || !file.endsWith('.md.template')) return null
   const output = rel.at(-1).slice(0, -'.template'.length)
   if (rel[1] === 'project') return path.join(root, output)
@@ -100,6 +103,7 @@ export function validateRoot(root, { includeTemplates = true } = {}) {
 
   for (const file of files) {
     const relativeParts = path.relative(root, file).split(path.sep)
+    const language = languages.has(relativeParts[0]) ? relativeParts.shift() : null
     const isTemplate = file.endsWith('.template') || relativeParts[0] === 'templates'
     const raw = fs.readFileSync(file, 'utf8')
     const matches = [...raw.matchAll(/<([A-Z][A-Z0-9_ /-]*)>/g)]
@@ -116,6 +120,7 @@ export function validateRoot(root, { includeTemplates = true } = {}) {
     const content = withoutFences(raw)
     const destination = templateDestination(root, file)
     const base = path.dirname(destination ?? file)
+    const boundary = language && destination ? path.join(root, language) : root
     const linkPattern = /!?\[[^\]]*\]\((<[^>\n]+>|[^)\s]+)(?:\s+["'][^"']*["'])?\)/g
     for (const match of content.matchAll(linkPattern)) {
       let target = match[1].trim()
@@ -134,8 +139,13 @@ export function validateRoot(root, { includeTemplates = true } = {}) {
         continue
       }
       const requested = cleanPath ? path.resolve(base, cleanPath) : file
-      if (!requested.startsWith(root.endsWith(path.sep) ? root : root + path.sep) && requested !== root) {
+      if (!requested.startsWith(boundary.endsWith(path.sep) ? boundary : boundary + path.sep) && requested !== boundary) {
         errors.push(path.relative(root, file) + ':' + line + ': link escapes kit root: ' + target)
+        continue
+      }
+      const targetLanguage = path.relative(root, requested).split(path.sep)[0]
+      if (language && targetLanguage !== language && !(language === 'en' && requested === path.join(root, 'LICENSE'))) {
+        errors.push(path.relative(root, file) + ':' + line + ': link leaves language directory: ' + target)
         continue
       }
       const resolved = destination && cleanPath ? project.get(requested) : requested

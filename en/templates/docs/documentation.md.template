@@ -1,0 +1,28 @@
+# <PROJECT_NAME> documentation maintenance
+
+<PROJECT_SPECIFIC_SCOPE_AND_DIRECTORY_LAYOUT>
+
+## Read by task
+
+Use the [project index](index.md) for navigation. Maintain current conclusions for each topic in one place. Always-on rules preserve existing requirements for authorization, safety, worktrees, commits, pushes and delivery. Before an operation, domain rules provide prerequisites, sequence, verification, stop conditions and recovery. Platforms share one skill body.
+
+## Update
+
+At the end of each task, ask whether the result affects future understanding, operations or resumption. If nothing changed for the long term, stop. For read-only tasks, report only necessary differences.
+
+- Replace conclusions, conditions and limits in the relevant canonical document. Put essential times beside the operation. Update indexes when paths or responsibilities change. Recheck facts, references and applicable gates.
+- Correct simple mistakes directly. For resolved failures, keep only the current design in the guidance. Put residual risks likely to arise during normal use in execution rules. Follow project requirements for retaining incident records.
+- Distinguish user feedback, static review, observed results and inference for important outcomes. State versions, scope and omissions that affect judgment. Reuse existing material first. Use Git for ordinary edits without creating separate update checklists, receipts or process logs.
+- Use one standalone plan for goals, progress, limits, blockers, next steps and acceptance across phases. Remove it from active navigation when finished.
+- Maintain each lasting gap in one place. Every quality checklist item must have an ID. Reuse existing backlog IDs where available. Remove entries once closure criteria are met.
+
+## Audit
+
+Run independently on a specific request or according to project agreements. Confirm scope, working tree and authorization first. Follow entry points forward and work backward from actual files.
+
+1. Compare always-on rules, domain rules and skills with valid decisions. Check meaning, triggers and boundaries.
+2. Check whether indexes, canonical documents, plans and historical material fulfill their distinct roles. Repair broken links and misplaced content.
+3. Compare text, examples and summaries with configuration, code and applicable observations. Remove stale claims, conflicts and duplication. Preserve unresolved gaps between requirements and actual behavior.
+4. Trace rules to tools, tests, hooks and callers. Look for missed errors, false positives and skipped checks. Review Update and Audit themselves. Retest affected positive, negative and edge cases.
+
+Fix individual content and underlying checks within your authority. Recheck from the entry points. State the scope of semantic review, structural checks alone, omissions and unresolved issues. Never present static checks as runtime acceptance or expand operational authority through a documentation task.

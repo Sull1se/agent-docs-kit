@@ -127,6 +127,27 @@ try {
     'templates/skills/check/SKILL.md.template': '# Check\n\n[Outside](../../../../outside.md)\n'
   }, 1, 'link escapes kit root')
 
+  runCase('the root README can explicitly link to both languages', {
+    'README.md': '[Chinese](zh-CN/README.md) [Guide](en/guide.md)',
+    'zh-CN/README.md': '# Index',
+    'en/guide.md': '# Guide'
+  }, 0, '[check-kit] PASS')
+
+  runCase('translated pages cannot silently switch languages', {
+    'zh-CN/docs/index.md': '[Guide](../../en/guide.md)',
+    'en/guide.md': '# Guide'
+  }, 1, 'link leaves language directory')
+
+  runCase('a translated template cannot use the other project tree', {
+    'en/templates/docs/index.md.template': '[Guide](../../zh-CN/docs/guide.md)',
+    'zh-CN/templates/docs/guide.md.template': '# Guide'
+  }, 1, 'link escapes kit root')
+
+  runCase('a missing template cannot fall back to another language', {
+    'zh-CN/templates/docs/index.md.template': '[Rules](../AGENTS.md)',
+    'en/templates/project/AGENTS.md.template': '# Rules'
+  }, 1, 'missing local target: ../AGENTS.md')
+
   runCase('malformed URL encoding is reported without crashing', {
     'docs/index.md': '# Index\n\n[Bad](bad%ZZ.md)\n'
   }, 1, 'invalid URL encoding in link: bad%ZZ.md')
@@ -134,5 +155,27 @@ try {
   assert.equal(path.dirname(path.resolve(tempRoot)), path.resolve(os.tmpdir()))
   fs.rmSync(tempRoot, { recursive: true, force: true })
 }
+
+// The repository landing page mirrors the English README with root-relative paths.
+const kit = path.dirname(toolingDir)
+const read = file => fs.readFileSync(path.join(kit, file), 'utf8').replaceAll('\r\n', '\n')
+const landing = read('en/README.md').replace(/\]\(([^)]+)\)/g, (_, target) =>
+  '](' + path.posix.join('en', target) + ')')
+assert.equal(read('README.md'), '[简体中文](zh-CN/README.md)\n\n' + landing)
+console.log('[check-kit-test] PASS: English landing page and language switch')
+caseNumber++
+
+function documents(language) {
+  return fs.readdirSync(path.join(kit, language), { recursive: true })
+    .filter(file => /\.md(?:\.template)?$/.test(file) && file !== 'LICENSE.md').sort()
+}
+const english = documents('en')
+assert.deepEqual(english, documents('zh-CN'), 'language directories must cover the same documents')
+for (const file of english) {
+  const fields = language => read(path.join(language, file)).match(/<[A-Z][A-Z0-9_]*>/g) ?? []
+  assert.deepEqual(fields('en'), fields('zh-CN'), 'placeholder mismatch in ' + file)
+}
+console.log('[check-kit-test] PASS: matching documents and template fields')
+caseNumber++
 
 console.log('[check-kit-test] PASS: ' + caseNumber + ' regression cases')

@@ -49,7 +49,7 @@
 
 ## 本 Kit 自检工具
 
-本仓库提供不依赖第三方包的 Node.js 22+ 自检入口：
+在仓库根目录用 Node.js 22 或更新版本运行，无第三方依赖。
 
 ```powershell
 node tooling/check-kit.test.mjs
@@ -57,8 +57,8 @@ node tooling/check-kit.mjs
 node tooling/rehearse-blank-project.mjs
 ```
 
-- `check-kit.test.mjs` 在隔离目录中从命令行运行回归。覆盖有效链接、重复标题、路径越界、模板间引用和本包同名文件遮蔽、占位符、编码、代码围栏、参数错误与空扫描范围。
+- `check-kit.test.mjs` 在隔离目录中从命令行运行回归。覆盖有效链接、重复标题、路径越界、模板间引用和本包同名文件遮蔽、占位符、编码、代码围栏、参数错误与空扫描范围。另核对语言目录边界、英文首页、双语文档路径和模板字段。
 - `check-kit.mjs` 默认扫描当前目录，也可用 `--root` 指定目录。`--no-templates` 跳过 `.md.template` 文件。检查 Markdown 行内链接、标题锚点和普通文档的未替换字段。模板中的链接按安装后的目标路径检查。未扫描到文档或参数无效时返回失败。
-- `rehearse-blank-project.mjs` 用轻量规则、完整规则加两项维护 Skill 分别生成隔离项目，替换对应模板字段，复核链接、锚点和已撤下的例行字段，再清理 `scratch/` 下的演练目录。
+- `rehearse-blank-project.mjs` 为每种语言分别用轻量规则、完整规则加两项维护 Skill 生成隔离项目，替换对应模板字段，复核链接、锚点和已撤下的例行字段，再清理 `scratch/` 下的演练目录。
 
 链接解析只覆盖本包使用的 Markdown 子集。自检不访问外部网址，项目事实、工具行为和实际授权仍需独立核对。

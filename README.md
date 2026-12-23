@@ -1,31 +1,33 @@
+[简体中文](zh-CN/README.md)
+
 # Agent Docs Kit
 
-**3.0.0** · 给人和 Agent 共用的项目文档治理指南。接手一项任务时，从入口找到当前结论和适用约束，做完后只改下一位接手者会用到的内容。
+**3.0.0** · A guide to maintaining project documentation for people and agents. Start at the project entry point to find the current guidance and constraints for your task. When you finish, update only what the next person or agent will need.
 
-## 从这里开始
+## Start here
 
-| 场景 | 怎么做 |
+| When | What to do |
 |---|---|
-| 开始任务 | 从项目入口按需读到[唯一主文档](docs/standards/documentation-architecture.md)，执行前加载必要的[边界和步骤](docs/standards/progressive-loading.md)。 |
-| 每次任务结束 | 做一次 [Update](docs/standards/knowledge-lifecycle.md#update)。有长期变化就原位改结论，检查受影响的引用。没有变化就结束，无需写清单。 |
-| 需要跨阶段续接 | 用一份[独立计划](templates/records/execution-plan.md.template)记录目标、进度、阻塞和下一步。 |
-| 专项巡检 | 用 [Audit](docs/standards/audit-and-evolution.md) 核对规则、文档、事实及检查机制，在授权范围内修复并复查。 |
+| Starting a task | Follow the project’s links to the [canonical document](en/docs/standards/documentation-architecture.md) for each relevant topic. Read the [constraints and steps](en/docs/standards/progressive-loading.md) you need before acting. |
+| Finishing any task | Run an [Update](en/docs/standards/knowledge-lifecycle.md#update). Edit lasting changes in place and check affected references. If nothing changed, you’re done. No checklist is required. |
+| Resuming work across phases | Use [one standalone plan](en/templates/records/execution-plan.md.template) to record the goal, progress, blockers and next step. |
+| Reviewing the documentation system | Run an [Audit](en/docs/standards/audit-and-evolution.md) to compare rules, documents, facts and checks. Fix and verify issues within your authority. |
 
-工作树、分支、提交、推送、发布和验收沿用项目要求。采用这套指南不增加操作权限，也不改变项目已有的保护措施。
+Follow the project’s requirements for worktrees, branches, commits, pushes, releases and acceptance. Adopting this guide grants no additional permissions and leaves existing safeguards in place.
 
-## 接入与取舍
+## Adoption and trade-offs
 
-[新项目](adoption/new-project.md)可从 README 开始。[现有项目](adoption/existing-project.md)优先沿用有效入口。升级前核对[兼容性与迁移](adoption/versioning.md)。
+[New projects](en/adoption/new-project.md) can start with a README. [Existing projects](en/adoption/existing-project.md) should keep entry points that work. Check [compatibility and migration](en/adoption/versioning.md) before upgrading.
 
-- **Core** 规定[六项设计原则](docs/principles/design-principles.md)和[取舍依据](docs/principles/decision-framework.md)。
-- **Standard** 提供[推荐做法](docs/standards/index.md)。按项目风险和工具链裁剪[模板](templates/README.md)。
-- **Extension** 提供[自动生成与检查](docs/extensions/index.md)等可选机制。存在重复工作或已知风险时再引入。
+- **Core** defines the [six design principles](en/docs/principles/design-principles.md) and a [framework for trade-offs](en/docs/principles/decision-framework.md).
+- **Standard** describes [recommended practices](en/docs/standards/index.md). Adapt the [templates](en/templates/README.md) to your risks and tools.
+- **Extension** offers optional techniques such as [generation and automated checks](en/docs/extensions/index.md). Introduce them when they address repetitive work or a known risk.
 
-[项目类型](profiles/README.md)给出组合建议。更多入口见[规范索引](docs/index.md)。
+See [project profiles](en/profiles/README.md) for suggested combinations or browse the [documentation index](en/docs/index.md).
 
-## 规范包自检
+## Check the kit
 
-在仓库根目录用 Node.js 22 或更新版本运行，无第三方依赖。
+Run these commands from the repository root with Node.js 22 or later. No third-party dependencies are required.
 
 ```powershell
 node tooling/check-kit.test.mjs
@@ -33,8 +35,8 @@ node tooling/check-kit.mjs
 node tooling/rehearse-blank-project.mjs
 ```
 
-自检覆盖本地链接、锚点、占位符及模板初始化。采用项目仍需核实自身的规则、事实和工具行为。
+The checks cover local links, anchors, placeholders and template initialization. Each adopting project still needs to verify its own rules, facts and tool behavior.
 
-## 许可证
+## License
 
-本工具包采用 [MIT 许可证](LICENSE)。
+Agent Docs Kit is available under the [MIT License](LICENSE).

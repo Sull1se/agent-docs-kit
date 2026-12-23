@@ -1,0 +1,13 @@
+# <PROJECT_NAME> documentation maintenance
+
+Start at the [index](index.md) and follow the task to the canonical document for each topic. Follow existing project agreements for worktrees, commits, pushes, acceptance and safety.
+
+## Update
+
+At the end of each task, check for lasting changes. If there are none, stop. Otherwise, update conclusions, limits and essential operation times in place. Check affected links and usage. For read-only work, report differences only. Use Git for routine changes. No update form is needed.
+
+Correct simple mistakes immediately. Record the current design after repairs in the canonical document and recurring risks in execution rules. When work spans phases, keep the goal, progress, blockers, acceptance and next step in one standalone plan.
+
+## Audit
+
+Independently compare rules with valid decisions, check that documents follow the rules and compare facts across documents and against the implementation. Look for stale, conflicting or duplicate content. Trace existing checkers, tests and invocations back to their rules. Repair within your authority, retest affected scenarios and explain actual coverage and limits.

@@ -1,0 +1,6 @@
+---
+name: <SKILL_NAME>
+description: <EXACT_SAME_DESCRIPTION_AS_CANONICAL_SKILL>
+---
+
+Read the canonical Skill body at `.agents/skills/<SKILL_NAME>/SKILL.md` and follow it. This discovery entry intentionally contains no workflow steps. Keep all instructions in the canonical source.

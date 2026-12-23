@@ -1,0 +1,17 @@
+# <TITLE> independent audit
+
+<SCOPE_BASELINE_AND_PERMISSIONS>
+
+## Coverage
+
+<SEMANTIC_REVIEW_STRUCTURE_ONLY_AND_EXCLUSIONS>
+
+## Findings and actions
+
+| Location | Deviation in rules, documented facts or checks | Evidence and impact | Repair and verification |
+|---|---|---|---|
+| <LOCATION> | <FINDING> | <BASIS_AND_IMPACT> | <ACTION_AND_RESULT> |
+
+## Remaining issues
+
+<UNRESOLVED_ISSUES_AND_LIMITATIONS>

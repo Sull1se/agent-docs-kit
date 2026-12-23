@@ -1,0 +1,9 @@
+# <PROJECT_NAME> documentation design principles
+
+Use these principles for rule changes and independent Audits. For routine wrap-up, see the [maintenance rules](documentation.md#update).
+
+Reveal details as needed so successors can find the canonical document for each topic and the next safe action. Match conclusions to actual evidence and keep limits that still matter. Scale verification and records to risk. Use real feedback to correct rules, content and tools.
+
+## Project-specific trade-offs
+
+<PROJECT_SPECIFIC_DECISIONS_AND_EXCEPTIONS>

@@ -1,0 +1,7 @@
+# <PROJECT_NAME> open issues
+
+Each item must have an ID. Distinguish confirmed issues from leads awaiting verification. Verify closure criteria according to existing project requirements and remove items once those criteria are met.
+
+| ID | Issue and impact | Next step | Closure criteria |
+|---|---|---|---|
+| <ISSUE_ID> | <GAP_AND_IMPACT> | <NEXT_STEP> | <EXIT_CRITERIA> |

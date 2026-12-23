@@ -1,0 +1,6 @@
+---
+name: <SKILL_NAME>
+description: <EXACT_SAME_DESCRIPTION_AS_CANONICAL_SKILL>
+---
+
+阅读并遵循 `.agents/skills/<SKILL_NAME>/SKILL.md` 中的 Skill 正文。此发现入口不重复流程步骤，所有指令只在正文中维护。
